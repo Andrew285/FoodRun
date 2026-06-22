@@ -1,0 +1,16 @@
+# Android
+android/.gradle/
+android/.kotlin/
+android/build/
+android/**/build/
+android/local.properties
+android/.idea/
+
+# Backend
+backend/node_modules/
+backend/dist/
+backend/.env
+
+# OS
+.DS_Store
+Thumbs.db
