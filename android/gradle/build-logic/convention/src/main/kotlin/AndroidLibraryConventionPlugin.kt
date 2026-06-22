@@ -16,6 +16,10 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             }
             dependencies {
                 add("implementation", libs.findLibrary("coroutines-android").get())
+                add("testImplementation", libs.findLibrary("junit").get())
+                add("testImplementation", libs.findLibrary("mockk").get())
+                add("testImplementation", libs.findLibrary("coroutines-test").get())
+                add("testImplementation", libs.findLibrary("turbine").get())
             }
         }
     }

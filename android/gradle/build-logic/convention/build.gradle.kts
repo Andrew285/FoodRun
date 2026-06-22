@@ -2,12 +2,6 @@ plugins {
     `kotlin-dsl`
 }
 
-dependencies {
-    // Direct dependencies with explicit versions
-    implementation("com.android.tools.build:gradle:8.8.0")
-    implementation("org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.10")
-}
-
 gradlePlugin {
     plugins {
         register("androidLibrary") {
@@ -38,6 +32,10 @@ gradlePlugin {
             id = "foodrun.android.network"
             implementationClass = "AndroidNetworkConventionPlugin"
         }
+        register("androidPaparazzi") {
+            id = "foodrun.android.paparazzi"
+            implementationClass = "AndroidPaparazziConventionPlugin"
+        }
     }
 }
 
@@ -59,5 +57,8 @@ dependencies {
     })
     implementation(libs.plugins.ksp.get().let {
         "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version}"
+    })
+    implementation(libs.plugins.paparazzi.get().let {
+        "app.cash.paparazzi:paparazzi-gradle-plugin:${it.version}"
     })
 }

@@ -18,6 +18,10 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 add("implementation", libs.findLibrary("retrofit.gson").get())
                 add("implementation", libs.findLibrary("okhttp.logging").get())
                 add("implementation", libs.findLibrary("coil.compose").get())
+                add("testImplementation", libs.findLibrary("junit").get())
+                add("testImplementation", libs.findLibrary("mockk").get())
+                add("testImplementation", libs.findLibrary("coroutines-test").get())
+                add("testImplementation", libs.findLibrary("turbine").get())
             }
         }
     }
