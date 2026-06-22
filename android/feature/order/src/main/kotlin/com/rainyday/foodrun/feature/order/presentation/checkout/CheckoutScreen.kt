@@ -22,7 +22,6 @@ fun CheckoutScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
-    // Коли замовлення створено — переходимо на tracking
     LaunchedEffect(uiState.order) {
         uiState.order?.let { onOrderPlaced(it.id) }
     }
@@ -47,7 +46,6 @@ fun CheckoutScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // Адреса доставки
             Text("Адреса доставки", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             OutlinedTextField(
                 value = uiState.address,
@@ -57,7 +55,6 @@ fun CheckoutScreen(
                 isError = uiState.error != null && uiState.address.isBlank()
             )
 
-            // Підсумок
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Підсумок", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -79,14 +76,12 @@ fun CheckoutScreen(
                 }
             }
 
-            // Помилка
             uiState.error?.let {
                 Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
 
             Spacer(modifier = Modifier.weight(1f))
 
-            // Кнопка оплати (mock)
             Button(
                 onClick = { viewModel.placeOrder(restaurantId) },
                 modifier = Modifier.fillMaxWidth().height(56.dp),

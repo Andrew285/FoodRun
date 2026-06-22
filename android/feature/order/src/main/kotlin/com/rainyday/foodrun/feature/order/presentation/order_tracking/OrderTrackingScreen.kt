@@ -53,7 +53,6 @@ fun OrderTrackingScreen(
                 )
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Прогрес статусів
                 OrderStatusStepper(currentStatus = order.status)
 
                 Spacer(modifier = Modifier.height(32.dp))
