@@ -518,6 +518,24 @@ async function main() {
         ],
       },
     },
+    {
+      name: 'Кав\'ярня Омега',
+      description: 'Спеціальна кава та легкі закуски',
+      imageUrl: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31',
+      rating: 4.3,
+      latitude: 53.4484,
+      longitude: 33.5201,
+      address: 'вул. Пейзажна, 3, Київ',
+      category: 'cafe',
+      isOpen: true,
+      menuItems: {
+        create: [
+          { name: 'Флет Уайт 2', description: 'Подвійний еспресо з мікропінкою', price: 85, imageUrl: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d', category: 'drinks', isAvailable: true },
+          { name: 'Авокадо тост 2', description: 'Тост з авокадо, яйцем і мікрозеленню', price: 155, imageUrl: 'https://images.unsplash.com/photo-1608039829572-78524f79c4c7', category: 'breakfast', isAvailable: true },
+          { name: 'Чізкейк Нью-Йорк 2', description: 'Класичний чізкейк з ягідним соусом', price: 125, imageUrl: 'https://images.unsplash.com/photo-1551024601-bec78aea704b', category: 'desserts', isAvailable: true },
+        ],
+      },
+    },
   ];
 
   for (const restaurant of restaurants) {
