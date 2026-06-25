@@ -6,6 +6,12 @@ plugins {
 
 android {
     namespace = "com.rainyday.foodrun.feature.cart"
+
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+        }
+    }
 }
 
 dependencies {

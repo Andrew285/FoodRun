@@ -34,7 +34,7 @@ gradlePlugin {
         }
         register("androidPaparazzi") {
             id = "foodrun.android.paparazzi"
-            implementationClass = "AndroidPaparazziConventionPlugin"
+            implementationClass = "AndroidRoborazziConventionPlugin"
         }
     }
 }
@@ -58,7 +58,7 @@ dependencies {
     implementation(libs.plugins.ksp.get().let {
         "${it.pluginId}:${it.pluginId}.gradle.plugin:${it.version}"
     })
-    implementation(libs.plugins.paparazzi.get().let {
-        "app.cash.paparazzi:paparazzi-gradle-plugin:${it.version}"
+    implementation(libs.plugins.roborazzi.get().let {
+        "io.github.takahirom.roborazzi:roborazzi-gradle-plugin:${it.version}"
     })
 }

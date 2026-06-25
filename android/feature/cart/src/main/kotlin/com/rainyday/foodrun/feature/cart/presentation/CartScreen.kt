@@ -21,6 +21,26 @@ fun CartScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
+    CartScreenContent(
+        uiState = uiState,
+        onIncrement = { viewModel.incrementQuantity(it) },
+        onDecrement = { viewModel.decrementQuantity(it) },
+        onRemove = { viewModel.removeItem(it) },
+        onCheckout = {
+            val restaurantId = uiState.items.firstOrNull()?.restaurantId ?: return@CartScreenContent
+            onCheckout(restaurantId)
+        }
+    )
+}
+
+@Composable
+fun CartScreenContent(
+    uiState: CartUiState,
+    onIncrement: (String) -> Unit,
+    onDecrement: (String) -> Unit,
+    onRemove: (String) -> Unit,
+    onCheckout: () -> Unit
+) {
     Scaffold(
         bottomBar = {
             if (!uiState.isEmpty) {
@@ -36,10 +56,7 @@ fun CartScreen(
                             text = "Разом: ${"%.2f".format(uiState.totalPrice)} грн",
                             style = MaterialTheme.typography.titleMedium
                         )
-                        Button(onClick = {
-                            val restaurantId = uiState.items.firstOrNull()?.restaurantId ?: return@Button
-                            onCheckout(restaurantId)
-                        }) {
+                        Button(onClick = onCheckout) {
                             Text("Оформити замовлення")
                         }
                     }
@@ -63,9 +80,9 @@ fun CartScreen(
                 items(uiState.items, key = { it.menuItemId }) { item ->
                     CartItemCard(
                         item = item,
-                        onIncrement = { viewModel.incrementQuantity(item.menuItemId) },
-                        onDecrement = { viewModel.decrementQuantity(item.menuItemId) },
-                        onRemove = { viewModel.removeItem(item.menuItemId) }
+                        onIncrement = { onIncrement(item.menuItemId) },
+                        onDecrement = { onDecrement(item.menuItemId) },
+                        onRemove = { onRemove(item.menuItemId) }
                     )
                 }
             }

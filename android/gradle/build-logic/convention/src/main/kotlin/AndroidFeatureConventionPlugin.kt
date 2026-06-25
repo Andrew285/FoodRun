@@ -22,6 +22,10 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
                 add("testImplementation", libs.findLibrary("mockk").get())
                 add("testImplementation", libs.findLibrary("coroutines-test").get())
                 add("testImplementation", libs.findLibrary("turbine").get())
+                add("testImplementation", libs.findLibrary("androidx-test-ext-junit").get())
+                add("testImplementation", platform(libs.findLibrary("androidx-compose-bom").get()))
+                add("testImplementation", libs.findLibrary("compose-ui-test-junit4").get())
+                add("debugImplementation", libs.findLibrary("compose-ui-test-manifest").get())
             }
         }
     }
