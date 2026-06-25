@@ -43,6 +43,19 @@ jobs:
       - name: Run lint
         run: cd android && ./gradlew lint --no-daemon
 
+      - name: Run unit tests
+        run: cd android && ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Verify screenshot tests
+        run: cd android && ./gradlew verifyRoborazziDebug --no-daemon
+
+      - name: Upload screenshot diffs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-diffs
+          path: android/**/build/outputs/roborazzi/
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
